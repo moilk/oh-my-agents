@@ -1,0 +1,12 @@
+{
+  "name": "oh-my-agents",
+  "version": "0.1.0",
+  "description": "Personal AI agent skills plugin compatible with AGY (Antigravity), Claude Code, Codex, and WorkBuddy.",
+  "author": {
+    "name": "moilk",
+    "url": "https://github.com/moilk"
+  },
+  "homepage": "https://github.com/moilk/oh-my-agents",
+  "repository": "https://github.com/moilk/oh-my-agents",
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "oh-my-agents",
+  "description": "moilk's personal AI agent skills plugin marketplace.",
+  "owner": {
+    "name": "moilk",
+    "url": "https://github.com/moilk"
+  },
+  "plugins": [
+    {
+      "name": "oh-my-agents",
+      "description": "Personal AI agent skills plugin compatible with AGY (Antigravity), Claude Code, Codex, and WorkBuddy.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

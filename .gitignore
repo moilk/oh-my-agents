@@ -1,0 +1,17 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local build / runtime artifacts
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
+.env
+.env.local
