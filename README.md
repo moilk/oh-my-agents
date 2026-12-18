@@ -2,6 +2,12 @@
 
 个人打磨的 AI Agent Skills 插件仓库，采用 **Single Source of Truth** 设计：所有 Skill 只需在 `skills/` 下维护一份，即可同时作为 **AGY (Antigravity)**、**Claude Code**、**Codex**、**WorkBuddy / CodeBuddy** 等 AI Agent 的插件使用。
 
+## 已收录 Skills
+
+| Skill | 说明 |
+| :--- | :--- |
+| [engineering-principles](./skills/engineering-principles/SKILL.md) | 渐进式披露、代码即文档、开闭原则：覆盖架构设计、编码、重构与 Code Review |
+
 ## 目录结构
 
 ```text
