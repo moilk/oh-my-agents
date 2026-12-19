@@ -13,6 +13,7 @@ Repository guidelines for contributing to `oh-my-agents`.
 7. **Final Form Only**: Keep and document only the current, final design; remove deprecated mechanisms, legacy fallbacks, and compatibility cruft.
 8. **Less is More**: Favor minimal, high-signal designs; omit anything that does not earn its place.
 9. **Be Elegant**: Strive for clarity, restraint, and craft so the solution feels effortless and intentional.
+10. **Version Management**: Follow SemVer, bump versions on meaningful releases, and use clean, atomic commits.
 
 ## Repo Mechanics
 
