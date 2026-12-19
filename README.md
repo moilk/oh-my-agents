@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/logo.jpg" alt="oh-my-agents logo" width="128" height="128" style="border-radius: 24px;" />
+</p>
+
 # oh-my-agents
 
 个人打磨的 AI Agent Skills 插件仓库，采用 **Single Source of Truth** 设计：所有 Skill 只需在 `skills/` 下维护一份，即可同时作为 **AGY (Antigravity)**、**Claude Code**、**Codex**、**WorkBuddy / CodeBuddy** 等 AI Agent 的插件使用。
@@ -32,7 +36,7 @@ oh-my-agents/
 │       ├── scripts/                    # 可选：确定性辅助脚本
 │       └── assets/                     # 可选：模板或静态资源
 ├── assets/
-│   └── logo.svg                        # 插件图标
+│   └── logo.jpg                        # 插件图标
 ├── templates/
 │   └── skill-template/
 │       └── SKILL.md                    # 新增 Skill 的模板
