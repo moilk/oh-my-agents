@@ -1,35 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#111318"/>
+  <rect width="512" height="512" fill="#0F1117"/>
 
-  <!-- Minimalist negative-space squinting cat mark -->
-  <g transform="translate(256 266) rotate(-5) scale(1.12) translate(-256 -266)">
-    <path d="M138 228
-             C126 184, 128 140, 146 118
-             C166 122, 194 144, 212 168
-             C239 160, 273 160, 300 168
-             C318 144, 346 122, 366 118
-             C384 140, 386 184, 374 228
-             C394 258, 398 302, 376 338
-             C352 378, 308 394, 256 394
-             C204 394, 160 378, 136 338
-             C114 302, 118 258, 138 228 Z"
-          fill="#F5EFE6"/>
+  <!-- Ultra-clean minimalist geometric line-art squinting cat mark -->
+  <g transform="translate(256 262) rotate(-4) scale(1.08) translate(-256 -262)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 232
+             L138 134
+             L208 176
+             Q256 164 304 176
+             L374 134
+             L380 232
+             C402 270, 394 334, 354 366
+             C324 390, 292 398, 256 398
+             C220 398, 188 390, 158 366
+             C118 334, 110 270, 132 232 Z"
+          stroke="#F5EFE6" stroke-width="24"/>
 
-    <!-- Left eye: crisp angled squint -->
-    <path d="M164 253 C186 246, 212 248, 232 262 C212 270, 186 269, 164 253 Z"
-          fill="#111318"/>
+    <!-- Left eye: cool flat squint -->
+    <path d="M174 260 L226 266" stroke="#F5EFE6" stroke-width="20"/>
 
-    <!-- Right eye: open almond + warm amber 4-point spark -->
-    <path d="M280 260
-             C290 230, 330 224, 348 248
-             C346 275, 323 290, 297 286
-             C284 284, 278 273, 280 260 Z"
-          fill="#111318"/>
-    <path d="M312 240 L316.5 253 L329.5 257.5 L316.5 262 L312 275 L307.5 262 L294.5 257.5 L307.5 253 Z"
-          fill="#EE9B48"/>
+    <!-- Right eye: warm amber 4-point AI spark -->
+    <path d="M312 230 L320 254 L344 262 L320 270 L312 294 L304 270 L280 262 L304 254 Z"
+          fill="#EE9B48" stroke="none"/>
 
-    <!-- Minimal geometric nose -->
-    <path d="M247 297 Q256 294 265 297 Q265 305 256 310 Q247 305 247 297 Z"
-          fill="#111318"/>
+    <!-- Minimal nose dot -->
+    <circle cx="256" cy="306" r="9" fill="#F5EFE6" stroke="none"/>
   </g>
 </svg>
