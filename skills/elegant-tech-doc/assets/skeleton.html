@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- lang matches the language the document is written in (en, zh-CN, ...). -->
+<!-- A shell, not a template: root, column layout, contents, one empty section. Add the sections the material needs. -->
+<!-- Prose carries most of a document. A diagram, table, cards, an equation or a step-through player earns its place
+     where it spares the reader a stall; which form and why: references/diagram-patterns.md; housing and caption:
+     references/design-system.md. -->
+<!-- build.py replaces the three @etd placeholders with the styles, the helper library and the arrow markers. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document title</title>
+<style>
+/* @etd:css */
+/* Document-specific styles; every selector starts with .etd */
+</style>
+</head>
+<body style="margin:0">
+<div class="etd">
+<!-- @etd:defs -->
+
+<div class="layout">
+<header>
+  <h1>What this thing does, in one sentence</h1>
+  <p class="sub">The through-line in a sentence or two: who hands what to whom, and what comes back.</p>
+</header>
+
+<div class="cols">
+<!-- One entry per section, in reading order. One or two sections read fine without contents. -->
+<details class="toc" open>
+  <summary>Contents</summary>
+  <div class="toc-list">
+    <a href="#sec-1">1 Section title</a>
+  </div>
+</details>
+<div class="content">
+
+<section class="sec" id="sec-1">
+  <h2><span class="no">1</span>Section title</h2>
+  <p class="lead">One sentence stating what this section establishes.</p>
+  <p>Body text, with <code>code</code> for identifiers, field names and paths.</p>
+  <!-- A figure, table, animation or player earns its place where the section would otherwise stall (references/diagram-patterns.md). -->
+</section>
+
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* @etd:lib */
+
+  // Figure helpers: node / link / badge / travel (references/components.md).
+})();
+</script>
+</div>
+</body>
+</html>

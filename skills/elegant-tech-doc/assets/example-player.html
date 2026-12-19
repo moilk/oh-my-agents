@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- lang matches the language the document is written in (en, zh-CN, ...). -->
+<!-- A working player, not a template: it shows the structure makePlayer expects. build.py replaces the three @etd placeholders. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-through player example</title>
+<style>
+/* @etd:css */
+</style>
+</head>
+<body style="margin:0">
+<div class="etd">
+<!-- @etd:defs -->
+
+<header>
+  <h1>Step-through player example</h1>
+  <p class="sub">When the difficulty lies in the process (many stages, branches, state that builds up step by step), an interactive player pays off.</p>
+</header>
+
+<section class="sec" id="sec-player">
+  <h2><span class="no">1</span>Step by step</h2>
+  <p class="lead">Switch scenes, click a step or press play. The stage shows state only; the explanation is written beneath it.</p>
+  <div class="player" data-etd-player="demo">
+    <div class="pbar"><div class="tabs"></div>
+      <div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="play" data-pause-label="Pause">Play</button><button type="button" data-act="next">Next</button></div></div>
+    <div class="pbody"><div class="steps"></div>
+      <div><div class="stage"><svg viewBox="0 0 960 290" role="img" aria-label="Stage of the step-through demo"></svg></div><div class="pcap"></div></div></div>
+  </div>
+  <p class="cap"><b>Figure 1</b> Choosing a worker: filter full workers, score the rest, then pick the highest.</p>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  /* @etd:lib */
+
+  /* The player contract (setup, scenes, step semantics) is written out in references/components.md.
+     Debugging: add ?etd_scene=B&etd_step=3 to the URL to jump straight to a scene and step. */
+  var IDS = ['W1', 'W2', 'W3', 'W4'], PY = 160;           // PY: top of the area below the cards; express every panel coordinate as PY + offset
+  function cx(i) { return 24 + i * 232; }
+  function funnel(g, stages) {                           // [[number, label, tone], ...]; adding one stage per step teaches gradually
+    stages.forEach(function (s, i) {
+      var x = 90 + i * 190, y = PY + 50;
+      if (i) link(g, 'M' + (x - 156) + ',' + y + ' L' + (x - 36) + ',' + y, s[2] === 'amber' ? 'amber' : 'gray');
+      el('circle', { cx: x, cy: y, r: 30, class: 'n n-' + s[2] }, g);
+      el('text', { x: x, y: y + 8, 'text-anchor': 'middle', class: 'tx big tx-' + s[2] }, g, String(s[0]));
+      el('text', { x: x, y: y + 56, 'text-anchor': 'middle', class: 'tx-sub' }, g, s[1]);
+    });
+  }
+  function base(run) { return { run: run, max: 8, out: {}, score: {}, sel: null, relax: false }; }
+
+  makePlayer($('[data-etd-player=demo]'), {
+    setup: function (layer) {
+      var cards = IDS.map(function (id, i) {
+        var x = cx(i), g = el('g', null, layer);
+        var frame = el('rect', { x: x, y: 16, width: 208, height: 96, rx: 12, class: 'n n-gray' }, g);
+        el('text', { x: x + 16, y: 44, class: 'tx b' }, g, id);
+        var load = el('text', { x: x + 192, y: 44, 'text-anchor': 'end', class: 'tx-sub mono' }, g, '');
+        el('rect', { x: x + 16, y: 56, width: 176, height: 10, rx: 5, class: 'track' }, g);
+        var bar = el('rect', { x: x + 16, y: 56, width: 176, height: 10, rx: 5, fill: 'var(--blue)', class: 'bar' }, g);
+        var score = el('text', { x: x + 16, y: 98, class: 'tx b tx-blue' }, g, '');
+        var tag = el('g', { opacity: 0 }, layer);
+        var tr = el('rect', { x: x + 44, y: 120, width: 120, height: 24, rx: 12, class: 'n' }, tag);
+        var tt = el('text', { x: x + 104, y: 137, 'text-anchor': 'middle', class: 'tx' }, tag, '');
+        return { g: g, frame: frame, load: load, bar: bar, score: score, tag: tag, tr: tr, tt: tt };
+      });
+      return function (st) {
+        cards.forEach(function (c, i) {
+          var id = IDS[i], full = st.run[i] >= st.max, out = !!st.out[id], sel = st.sel === id;
+          c.bar.style.transform = 'scaleX(' + st.run[i] / st.max + ')';
+          c.bar.setAttribute('fill', full ? 'var(--rose)' : 'var(--blue)');
+          c.load.textContent = st.run[i] + '/' + st.max;
+          c.g.setAttribute('opacity', out ? .35 : 1);
+          c.frame.setAttribute('class', 'n ' + (sel ? 'n-green' : st.relax && full ? 'n-amber' : 'n-gray'));
+          c.frame.setAttribute('stroke-width', sel ? 3 : 1.4);
+          c.score.textContent = st.score[id] != null ? 'Score ' + st.score[id].toFixed(2) : '';
+          var tone = out ? 'rose' : sel ? 'green' : st.relax && full ? 'amber' : null;
+          c.tag.setAttribute('opacity', tone ? 1 : 0);
+          if (tone) {
+            c.tr.setAttribute('class', 'n n-' + tone); c.tt.setAttribute('class', 'tx b tx-' + tone);
+            c.tt.textContent = out ? '✕ Excluded' : sel ? '✓ Chosen' : 'Let through';
+          }
+        });
+      };
+    },
+    scenes: {
+      A: {
+        tab: 'A · Normal request', init: function () { return base([2, 8, 1, 5]); },
+        steps: [
+          { t: 'Gather candidates', c: 'Take a snapshot of all <b>4</b> workers of the application.', draw: function (g) { funnel(g, [[4, 'Candidates', 'gray']]); } },
+          { t: 'Filter', c: 'Keep the workers <b>with spare capacity</b>: <code>running &lt; max</code>. W2 is full and is excluded.', apply: function (s) { s.out.W2 = 1; },
+            draw: function (g) { funnel(g, [[4, 'Candidates', 'gray'], [3, 'After filter', 'blue']]); } },
+          { t: 'Score', c: 'The more idle a worker, the higher its score: a weighted average of two factors.', apply: function (s) { s.out.W2 = 1; s.score = { W1: .75, W3: .88, W4: .38 }; },
+            draw: function (g) {
+              pill(g, 250, PY + 50, 'Idle capacity', 'teal'); el('text', { x: 370, y: PY + 58, 'text-anchor': 'middle', class: 'tx big tx-gray' }, g, '+');
+              pill(g, 490, PY + 50, 'Cache headroom', 'violet'); el('text', { x: 620, y: PY + 58, 'text-anchor': 'middle', class: 'tx big tx-gray' }, g, '→');
+              pill(g, 730, PY + 50, 'Score', 'blue');
+            } },
+          { t: 'Pick and respond', c: 'Choose the highest score, W3, and write its address into the request headers.', apply: function (s) { s.out.W2 = 1; s.score = { W1: .75, W3: .88, W4: .38 }; s.sel = 'W3'; },
+            draw: function (g) { funnel(g, [[4, 'Candidates', 'gray'], [3, 'After filter', 'blue'], [1, 'Chosen', 'green']]); node(g, 700, PY + 14, 230, 72, '10.0.0.3:8080', 'written to the headers', 'green'); } }
+        ]
+      },
+      B: {
+        tab: 'B · Everything full', init: function () { return base([8, 8, 8, 8]); },
+        steps: [
+          { t: 'Gather candidates', c: 'All 4 workers are <b>full</b>.', draw: function (g) { funnel(g, [[4, 'Candidates', 'gray']]); } },
+          { t: 'Filter', c: 'None has spare capacity, so the filter returns nothing.', apply: function (s) { s.out = { W1: 1, W2: 1, W3: 1, W4: 1 }; },
+            draw: function (g) { funnel(g, [[4, 'Candidates', 'gray'], [0, 'After filter', 'rose']]); } },
+          { t: 'Relax', c: 'When everything is full the request is <b>not rejected outright</b>; every worker with a known capacity is let through to choose from.', apply: function (s) { s.out = {}; s.relax = true; },
+            draw: function (g) { funnel(g, [[4, 'Candidates', 'gray'], [0, 'After filter', 'rose'], [4, 'Let through', 'amber']]); } },
+          { t: 'Pick and respond', c: 'One is chosen and written back as usual.', apply: function (s) { s.out = {}; s.relax = true; s.sel = 'W2'; },
+            draw: function (g) { funnel(g, [[4, 'Candidates', 'gray'], [0, 'After filter', 'rose'], [4, 'Let through', 'amber'], [1, 'Chosen', 'green']]); } }
+        ]
+      }
+    }
+  });
+})();
+</script>
+</div>
+</body>
+</html>
