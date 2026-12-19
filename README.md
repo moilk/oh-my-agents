@@ -42,7 +42,7 @@ oh-my-agents/
 ├── scripts/
 │   ├── install.sh                      # 本地开发软链安装 / 卸载脚本
 │   └── validate.sh                     # 清单与 Skill 格式校验脚本
-└── CONTRIBUTING.md                     # 仓库协作与 Skill 编写规范
+└── AGENTS.md                           # 仓库协作与工程规范
 ```
 
 ## 安装与使用

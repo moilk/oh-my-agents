@@ -1,0 +1,18 @@
+# AGENTS.md
+
+Repository guidelines for contributing to `oh-my-agents`.
+
+## Core Principles
+
+1. **No Personal Information**: Never commit PII, secrets, credentials, internal company/platform IDs, or machine-specific paths.
+2. **Progressive Disclosure**: Keep entry points (`SKILL.md`, top-level APIs, README) minimal; defer details to `references/`, scripts, or lower layers on demand.
+3. **Code as Documentation**: Express intent through clear naming, types, and declarative structures; avoid redundant prose or comments that restate the code.
+4. **TDD**: Write failing tests before implementing behavior changes or bug fixes, then iterate until green.
+5. **Domain-Driven Design**: Model modules, names, and boundaries around ubiquitous domain concepts rather than technical boilerplate.
+6. **All English**: Write all repository files, skills, code, comments, documentation, and commit messages in English.
+
+## Repo Mechanics
+
+- **Single source of truth**: Maintain skills once under `skills/<kebab-case-name>/SKILL.md` (keep templates under `templates/`).
+- **Manifest sync**: Keep `version` aligned across `plugin.json` and all platform manifests (`.claude-plugin/`, `.codex-plugin/`, `.codebuddy-plugin/`).
+- **Verify before commit**: Run `./scripts/validate.sh`.

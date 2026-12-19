@@ -115,8 +115,36 @@ fi
 
 AGY_BIN="$(find_agy_bin || true)"
 if [[ -n "$AGY_BIN" ]]; then
-  log "==> Running agy plugin validate --strict..."
-  if ! "$AGY_BIN" plugin validate --strict "$REPO_ROOT"; then
+  log "==> Running agy plugin validate..."
+  AGY_JSON="$("$AGY_BIN" plugin validate --json "$REPO_ROOT" || true)"
+  if ! python3 - "$AGY_JSON" <<'PY'
+import json
+import sys
+
+report = json.loads(sys.argv[1])
+findings = report.get("findings") or []
+components = report.get("components") or {}
+
+# Root AGENTS.md holds repo contributor guidelines, intentionally outside plugin rules/.
+def is_expected_root_agents_warning(finding):
+    return (
+        finding.get("severity") == "warning"
+        and finding.get("file") == "AGENTS.md"
+        and "plugins load rules only from rules/" in finding.get("message", "")
+    )
+
+unexpected = [f for f in findings if f.get("severity") in ("error", "warning") and not is_expected_root_agents_warning(f)]
+summary = " · ".join(f"{k} {v}" for k, v in components.items())
+print(f"  {summary}")
+
+if unexpected:
+    for f in unexpected:
+        print(f"ERROR [{f.get('severity')}] {f.get('file')}: {f.get('message')}", file=sys.stderr)
+    sys.exit(1)
+
+print("  OK  agy plugin validation passed")
+PY
+  then
     ERRORS=$((ERRORS + 1))
   fi
 else
