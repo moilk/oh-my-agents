@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/logo.jpg" alt="oh-my-agents logo" width="128" height="128" style="border-radius: 24px;" />
+  <img src="./assets/logo.svg" alt="oh-my-agents logo" width="128" height="128" style="border-radius: 24px;" />
 </p>
 
 # oh-my-agents
@@ -36,7 +36,7 @@ oh-my-agents/
 │       ├── scripts/                    # 可选：确定性辅助脚本
 │       └── assets/                     # 可选：模板或静态资源
 ├── assets/
-│   └── logo.jpg                        # 插件图标
+│   └── logo.svg                        # 插件图标
 ├── templates/
 │   └── skill-template/
 │       └── SKILL.md                    # 新增 Skill 的模板
