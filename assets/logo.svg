@@ -1,28 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <rect width="512" height="512" fill="#0F1117"/>
-
-  <!-- Ultra-clean minimalist geometric line-art squinting cat mark -->
   <g transform="translate(256 262) rotate(-4) scale(1.08) translate(-256 -262)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M132 232
-             L138 134
-             L208 176
-             Q256 164 304 176
-             L374 134
-             L380 232
-             C402 270, 394 334, 354 366
-             C324 390, 292 398, 256 398
-             C220 398, 188 390, 158 366
-             C118 334, 110 270, 132 232 Z"
-          stroke="#F5EFE6" stroke-width="24"/>
-
-    <!-- Left eye: cool flat squint -->
+    <path d="M132 232 L138 134 L208 176 Q256 164 304 176 L374 134 L380 232 C402 270, 394 334, 354 366 C324 390, 292 398, 256 398 C220 398, 188 390, 158 366 C118 334, 110 270, 132 232 Z" stroke="#F5EFE6" stroke-width="24"/>
     <path d="M174 260 L226 266" stroke="#F5EFE6" stroke-width="20"/>
-
-    <!-- Right eye: warm amber 4-point AI spark -->
-    <path d="M312 230 L320 254 L344 262 L320 270 L312 294 L304 270 L280 262 L304 254 Z"
-          fill="#EE9B48" stroke="none"/>
-
-    <!-- Minimal nose dot -->
+    <path d="M312 230 L320 254 L344 262 L320 270 L312 294 L304 270 L280 262 L304 254 Z" fill="#EE9B48" stroke="none"/>
     <circle cx="256" cy="306" r="9" fill="#F5EFE6" stroke="none"/>
   </g>
 </svg>
