@@ -1,231 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <!-- Deep obsidian-indigo full-bleed backdrop -->
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#191F30"/>
-      <stop offset="55%" stop-color="#111522"/>
-      <stop offset="100%" stop-color="#0B0E17"/>
-    </linearGradient>
+  <rect width="512" height="512" fill="#111318"/>
 
-    <!-- Warm editorial spotlight halo behind the cat -->
-    <radialGradient id="halo" cx="50%" cy="54%" r="46%">
-      <stop offset="0%" stop-color="#F8CE92" stop-opacity="0.24"/>
-      <stop offset="58%" stop-color="#7B6CE6" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#0B0E17" stop-opacity="0"/>
-    </radialGradient>
+  <!-- Minimalist negative-space squinting cat mark -->
+  <g transform="translate(256 266) rotate(-5) scale(1.12) translate(-256 -266)">
+    <path d="M138 228
+             C126 184, 128 140, 146 118
+             C166 122, 194 144, 212 168
+             C239 160, 273 160, 300 168
+             C318 144, 346 122, 366 118
+             C384 140, 386 184, 374 228
+             C394 258, 398 302, 376 338
+             C352 378, 308 394, 256 394
+             C204 394, 160 378, 136 338
+             C114 302, 118 258, 138 228 Z"
+          fill="#F5EFE6"/>
 
-    <!-- Subtle circular framing ring inside the dark backdrop -->
-    <linearGradient id="orbitRing" x1="15%" y1="15%" x2="85%" y2="85%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
-      <stop offset="35%" stop-color="#A78BFA" stop-opacity="0.22"/>
-      <stop offset="70%" stop-color="#FF8A5B" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#34D399" stop-opacity="0.24"/>
-    </linearGradient>
+    <!-- Left eye: crisp angled squint -->
+    <path d="M164 253 C186 246, 212 248, 232 262 C212 270, 186 269, 164 253 Z"
+          fill="#111318"/>
 
-    <!-- Cat head sunlit cream-white fur -->
-    <linearGradient id="furHead" x1="20%" y1="12%" x2="80%" y2="92%">
-      <stop offset="0%" stop-color="#FFFDF7"/>
-      <stop offset="48%" stop-color="#F7ECDA"/>
-      <stop offset="85%" stop-color="#EBDAC0"/>
-      <stop offset="100%" stop-color="#DFC9A9"/>
-    </linearGradient>
+    <!-- Right eye: open almond + warm amber 4-point spark -->
+    <path d="M280 260
+             C290 230, 330 224, 348 248
+             C346 275, 323 290, 297 286
+             C284 284, 278 273, 280 260 Z"
+          fill="#111318"/>
+    <path d="M312 240 L316.5 253 L329.5 257.5 L316.5 262 L312 275 L307.5 262 L294.5 257.5 L307.5 253 Z"
+          fill="#EE9B48"/>
 
-    <!-- Plush broad chest fur -->
-    <linearGradient id="furBody" x1="45%" y1="0%" x2="55%" y2="100%">
-      <stop offset="0%" stop-color="#F1E2CA"/>
-      <stop offset="55%" stop-color="#E5D1B3"/>
-      <stop offset="100%" stop-color="#D3BA97"/>
-    </linearGradient>
-
-    <!-- Soft warm brow / nose-bridge shading -->
-    <radialGradient id="browSoft" cx="50%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#C8B092" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#EBDAC0" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Soft inner ear blush -->
-    <linearGradient id="innerEar" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#E8C6B0"/>
-      <stop offset="100%" stop-color="#D4AC95"/>
-    </linearGradient>
-
-    <!-- Rich feline amber-gold iris (deep rim, glowing honey lower half) -->
-    <radialGradient id="amberIris" cx="52%" cy="62%" r="56%">
-      <stop offset="0%" stop-color="#F0BE5C"/>
-      <stop offset="48%" stop-color="#C68732"/>
-      <stop offset="82%" stop-color="#6B441C"/>
-      <stop offset="100%" stop-color="#281C13"/>
-    </radialGradient>
-
-    <!-- Terracotta-rose nose -->
-    <linearGradient id="noseGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#DE8A74"/>
-      <stop offset="100%" stop-color="#B05543"/>
-    </linearGradient>
-
-    <!-- Luminous gold "O" pendant -->
-    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF5CF"/>
-      <stop offset="45%" stop-color="#F5BE58"/>
-      <stop offset="100%" stop-color="#C27829"/>
-    </linearGradient>
-
-    <!-- Clip for open right eye so iris fills cleanly edge-to-edge -->
-    <clipPath id="rightEyeClip">
-      <path d="M286 260
-               C296 226, 342 220, 362 246
-               C360 274, 336 292, 308 288
-               C292 285, 284 274, 286 260 Z"/>
-    </clipPath>
-
-    <!-- Clip for squinting left eye -->
-    <clipPath id="leftEyeClip">
-      <path d="M148 256
-               C174 248, 206 252, 226 266
-               C204 275, 172 273, 148 256 Z"/>
-    </clipPath>
-
-    <clipPath id="canvasClip">
-      <rect width="512" height="512"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#canvasClip)">
-    <!-- Full-bleed dark backdrop -->
-    <rect width="512" height="512" fill="url(#bg)"/>
-    <circle cx="256" cy="272" r="236" fill="url(#halo)"/>
-
-    <!-- Subtle personal emblem orbit ring -->
-    <circle cx="256" cy="264" r="206" fill="none" stroke="url(#orbitRing)" stroke-width="2" stroke-dasharray="10 10"/>
-
-    <!-- Four crisp 4-point AI Agent sparks (AGY cyan, Codex violet, Claude coral, WorkBuddy mint) -->
-    <path d="M74 96 L78 109 L91 113 L78 117 L74 130 L70 117 L57 113 L70 109 Z" fill="#38BDF8"/>
-    <path d="M432 104 L435.5 115.5 L447 119 L435.5 122.5 L432 134 L428.5 122.5 L417 119 L428.5 115.5 Z" fill="#A78BFA"/>
-    <path d="M450 246 L453 255 L462 258 L453 261 L450 270 L447 261 L438 258 L447 255 Z" fill="#FF8A5B"/>
-    <path d="M62 258 L64.5 266.5 L73 269 L64.5 271.5 L62 280 L59.5 271.5 L51 269 L59.5 266.5 Z" fill="#34D399"/>
-
-    <!-- Broad plush British Shorthair chest & shoulders -->
-    <path d="M68 512
-             C82 436, 126 384, 188 364
-             L324 364
-             C386 384, 430 436, 444 512 Z"
-          fill="url(#furBody)" stroke="#1A1515" stroke-width="5.5" stroke-linejoin="round"/>
-
-    <!-- Soft plush chest fur highlight & chin shadow -->
-    <ellipse cx="256" cy="444" rx="116" ry="56" fill="#FAF0DF" opacity="0.42"/>
-    <path d="M168 370 C212 414, 300 414, 344 370 C316 426, 196 426, 168 370 Z"
-          fill="#BCA284" opacity="0.45"/>
-
-    <!-- Delicate collar chain & signature gleaming "O" ring pendant -->
-    <path d="M148 410 Q256 466 364 410" fill="none" stroke="#30282C" stroke-width="4" stroke-linecap="round"/>
-    <path d="M150 409 Q256 464 362 409" fill="none" stroke="#E5B662" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
-    <rect x="253" y="438" width="6" height="8" rx="3" fill="url(#goldRing)"/>
-    <circle cx="256" cy="458" r="14" fill="#141926" stroke="url(#goldRing)" stroke-width="5.2"/>
-    <circle cx="256" cy="458" r="16.5" fill="none" stroke="#181314" stroke-width="1.4" opacity="0.5"/>
-
-    <!-- Tilted cat head group (~-6 deg, matching the avatar's lively gaze) -->
-    <g transform="rotate(-6 256 264)">
-      <!-- Left Ear -->
-      <path d="M114 220
-               C102 180, 102 140, 118 118
-               C144 122, 178 140, 204 166 Z"
-            fill="url(#furHead)" stroke="#1A1515" stroke-width="5.5" stroke-linejoin="round"/>
-      <path d="M124 202 C116 174, 118 148, 126 134 C146 140, 168 154, 184 172 Z"
-            fill="url(#innerEar)"/>
-      <path d="M118 186 Q142 174 164 184" fill="none" stroke="#FBF4E7" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M126 170 Q144 163 158 171" fill="none" stroke="#FBF4E7" stroke-width="5" stroke-linecap="round"/>
-
-      <!-- Right Ear -->
-      <path d="M398 216
-               C410 174, 408 130, 390 106
-               C362 114, 330 136, 306 164 Z"
-            fill="url(#furHead)" stroke="#1A1515" stroke-width="5.5" stroke-linejoin="round"/>
-      <path d="M386 198 C394 168, 392 140, 382 124 C362 134, 342 150, 326 170 Z"
-            fill="url(#innerEar)"/>
-      <path d="M392 182 Q368 170 346 180" fill="none" stroke="#FBF4E7" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M384 166 Q366 159 352 167" fill="none" stroke="#FBF4E7" stroke-width="5" stroke-linecap="round"/>
-
-      <!-- Smooth plush broad-cheeked British Shorthair head contour -->
-      <path d="M192 162
-               C232 150, 280 150, 320 162
-               C358 174, 388 200, 402 238
-               C416 276, 416 322, 388 356
-               C360 390, 310 406, 256 406
-               C202 406, 152 390, 124 356
-               C96 322, 96 276, 110 238
-               C124 200, 154 174, 192 162 Z"
-            fill="url(#furHead)" stroke="#1A1515" stroke-width="5.5" stroke-linejoin="round"/>
-
-      <!-- Subtle painterly brow & cheek shading -->
-      <ellipse cx="256" cy="212" rx="68" ry="42" fill="url(#browSoft)"/>
-      <path d="M236 180 Q241 204 238 222" fill="none" stroke="#C7B094" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
-      <path d="M256 172 Q256 198 256 218" fill="none" stroke="#C7B094" stroke-width="4" stroke-linecap="round" opacity="0.18"/>
-      <path d="M276 180 Q271 204 274 222" fill="none" stroke="#C7B094" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
-
-      <!-- Soft lower cheek volume + bright plush whisker pads -->
-      <ellipse cx="152" cy="332" rx="38" ry="24" fill="#E3D0B5" opacity="0.5"/>
-      <ellipse cx="360" cy="332" rx="38" ry="24" fill="#E3D0B5" opacity="0.5"/>
-      <ellipse cx="230" cy="330" rx="34" ry="24" fill="#FFFDF9" opacity="0.78"/>
-      <ellipse cx="282" cy="330" rx="34" ry="24" fill="#FFFDF9" opacity="0.78"/>
-
-      <!-- ==================== LEFT EYE: RAZOR-COOL HALF-SQUINT ==================== -->
-      <g>
-        <path d="M150 236 Q188 228 222 242" fill="none" stroke="#C4AD90" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
-        <g clip-path="url(#leftEyeClip)">
-          <rect x="144" y="244" width="86" height="36" fill="#201E25"/>
-          <ellipse cx="194" cy="264" rx="16" ry="11" fill="#5E4427"/>
-          <ellipse cx="193" cy="264" rx="10" ry="8" fill="#0F0E14"/>
-          <ellipse cx="183" cy="261" rx="5.5" ry="2.6" fill="#FFFDF7" opacity="0.95"/>
-        </g>
-        <path d="M138 254 C166 247, 202 250, 228 266"
-              fill="none" stroke="#161213" stroke-width="8.5" stroke-linecap="round"/>
-        <path d="M154 261 C176 272, 204 273, 225 267"
-              fill="none" stroke="#161213" stroke-width="3.6" stroke-linecap="round"/>
-      </g>
-
-      <!-- ==================== RIGHT EYE: COMPOSED AMBER FELINE GAZE + 4-POINT SPARK ==================== -->
-      <g>
-        <g clip-path="url(#rightEyeClip)">
-          <rect x="282" y="220" width="86" height="74" fill="#1F1A18"/>
-          <ellipse cx="324" cy="258" rx="36" ry="34" fill="url(#amberIris)"/>
-          <path d="M282 222 L368 222 L368 250 Q324 238 282 254 Z" fill="#161213" opacity="0.48"/>
-          <ellipse cx="321" cy="256" rx="18" ry="20" fill="#111017"/>
-          <path d="M300 276 Q324 287 348 272" fill="none" stroke="#F8D27A" stroke-width="4.5" stroke-linecap="round" opacity="0.88"/>
-          <!-- Signature 4-point AI spark catchlight inside the eye -->
-          <path d="M311 238 L314.5 247.5 L324 251 L314.5 254.5 L311 264 L307.5 254.5 L298 251 L307.5 247.5 Z"
-                fill="#FFFDF8"/>
-          <circle cx="337" cy="268" r="3.2" fill="#FFF4D8" opacity="0.88"/>
-        </g>
-        <path d="M282 263 C292 224, 342 216, 368 242"
-              fill="none" stroke="#161213" stroke-width="9" stroke-linecap="round"/>
-        <path d="M286 268 C294 288, 336 293, 358 264"
-              fill="none" stroke="#161213" stroke-width="4" stroke-linecap="round"/>
-      </g>
-
-      <!-- ==================== NOSE & COOL UNBOTHERED MOUTH ==================== -->
-      <path d="M243 298
-               Q256 293 269 298
-               Q270 307 256 315
-               Q242 307 243 298 Z"
-            fill="url(#noseGrad)" stroke="#1A1515" stroke-width="4" stroke-linejoin="round"/>
-      <ellipse cx="253" cy="300" rx="5" ry="2" fill="#FAD0C0" opacity="0.7"/>
-
-      <path d="M256 315 L256 327" stroke="#1A1515" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M238 331 Q247 333 256 326 Q265 333 274 331"
-            fill="none" stroke="#1A1515" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M246 348 Q256 353 266 348" fill="none" stroke="#CBB599" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
-
-      <!-- ==================== FINE TAPERED WHISKERS ==================== -->
-      <g fill="none" stroke="#FFF9EE" stroke-linecap="round" opacity="0.92">
-        <path d="M162 316 Q116 308 66 318" stroke-width="2.6"/>
-        <path d="M160 330 Q112 332 62 348" stroke-width="2.4"/>
-        <path d="M168 344 Q124 354 80 374" stroke-width="2.1"/>
-      </g>
-      <g fill="none" stroke="#FFF9EE" stroke-linecap="round" opacity="0.92">
-        <path d="M350 316 Q396 308 446 318" stroke-width="2.6"/>
-        <path d="M352 330 Q400 332 450 348" stroke-width="2.4"/>
-        <path d="M344 344 Q388 354 432 374" stroke-width="2.1"/>
-      </g>
-    </g>
+    <!-- Minimal geometric nose -->
+    <path d="M247 297 Q256 294 265 297 Q265 305 256 310 Q247 305 247 297 Z"
+          fill="#111318"/>
   </g>
 </svg>
