@@ -3,7 +3,7 @@ name: elegant-tech-doc
 description: Writes elegant technical explainer documents (principles, architecture, flows, mechanisms) as a single self-contained HTML file with inline SVG diagrams, embeddable in other web pages. Use when asked for a technical explainer, a design or principles walkthrough, or a visual explanation of how a system works. Not for API reference, changelogs or plain Markdown notes.
 compatibility: Needs bash and Python 3.6+. Screenshots and runtime checks need a headless Chromium (Playwright chrome-headless-shell, google-chrome or chromium); without one, only static checks run.
 metadata:
-  author: moilkzhang
+  author: moilk
   version: "1.10.1"
 ---
 

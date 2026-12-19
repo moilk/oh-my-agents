@@ -18,5 +18,5 @@ Repository guidelines for contributing to `oh-my-agents`.
 ## Repo Mechanics
 
 - **Single source of truth**: Maintain skills once under `skills/<kebab-case-name>/SKILL.md` (keep templates under `templates/`).
-- **Manifest sync**: Keep `version` aligned across `plugin.json` and all platform manifests (`.claude-plugin/`, `.codex-plugin/`, `.codebuddy-plugin/`).
-- **Verify before commit**: Run `./scripts/validate.sh`.
+- **Manifest sync**: Bump versions via `./scripts/release.py <version>` to keep all platform manifests aligned.
+- **Verify before commit**: Run `python3 -m unittest discover -s tests` and `./scripts/validate.py`.
