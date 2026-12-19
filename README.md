@@ -11,7 +11,6 @@
 | Skill | 说明 |
 | :--- | :--- |
 | [elegant-tech-doc](./skills/elegant-tech-doc/SKILL.md) | 编写单文件自包含、可嵌入宿主页的技术原理解析 HTML 文档（含内联 SVG 图表与自检脚本） |
-| [engineering-principles](./skills/engineering-principles/SKILL.md) | 渐进式披露、代码即文档、开闭原则：覆盖架构设计、编码、重构与 Code Review |
 
 ## 目录结构
 
