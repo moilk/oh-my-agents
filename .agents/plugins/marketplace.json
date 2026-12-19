@@ -2,7 +2,7 @@
   "name": "oh-my-agents",
   "interface": {
     "displayName": "Oh My Agents",
-    "description": "moilk's personal AI agent skills plugin marketplace."
+    "description": "Personal AI agent skills plugin marketplace."
   },
   "plugins": [
     {
