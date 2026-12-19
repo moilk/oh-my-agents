@@ -10,6 +10,7 @@ Repository guidelines for contributing to `oh-my-agents`.
 4. **TDD**: Write failing tests before implementing behavior changes or bug fixes, then iterate until green.
 5. **Domain-Driven Design**: Model modules, names, and boundaries around ubiquitous domain concepts rather than technical boilerplate.
 6. **All English**: Write all repository files, skills, code, comments, documentation, and commit messages in English.
+7. **Final Form Only**: Keep and document only the current, final design; remove deprecated mechanisms, legacy fallbacks, and compatibility cruft.
 
 ## Repo Mechanics
 
