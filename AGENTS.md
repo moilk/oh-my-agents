@@ -12,6 +12,7 @@ Repository guidelines for contributing to `oh-my-agents`.
 6. **All English**: Write all repository files, skills, code, comments, documentation, and commit messages in English.
 7. **Final Form Only**: Keep and document only the current, final design; remove deprecated mechanisms, legacy fallbacks, and compatibility cruft.
 8. **Less is More**: Favor minimal, high-signal designs; omit anything that does not earn its place.
+9. **Be Elegant**: Strive for clarity, restraint, and craft so the solution feels effortless and intentional.
 
 ## Repo Mechanics
 
